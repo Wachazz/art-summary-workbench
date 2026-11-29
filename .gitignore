@@ -1,0 +1,7 @@
+__pycache__/
+study/
+input/
+output/
+clinic_data/
+art_clinic_records.csv
+gold_summaries.csv
