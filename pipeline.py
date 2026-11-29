@@ -1,5 +1,6 @@
 """Data loading, summarisers, input construction and automatic metrics."""
 import csv
+import os
 import random
 import re
 import statistics as st
@@ -28,7 +29,9 @@ PATTERNS = {
 }
 
 
-def load_records(path=ROOT / "data" / "art_synthetic_records.csv"):
+def load_records(path=None):
+    """ART_RECORDS points to another records file, for local use on an approved computer."""
+    path = path or os.environ.get("ART_RECORDS") or ROOT / "data" / "art_synthetic_records.csv"
     with open(path, encoding="utf-8-sig", newline="") as fh:
         return list(csv.DictReader(fh))
 

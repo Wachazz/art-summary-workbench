@@ -1,6 +1,6 @@
 # ART Summary Workbench, version 2
 
-Research prototype for a master's dissertation. All data here is made up. Not for clinical use.
+Research prototype for a master's dissertation. All data here is synthetic. Not for clinical use.
 
 ## Run
     pip install -r requirements.txt
@@ -16,16 +16,23 @@ Research prototype for a master's dissertation. All data here is made up. Not fo
 | 3a. Clinician ratings | 3.12.3 blind ratings and harm | study/ratings.csv |
 | 3b. Review time | 3.12.4 crossover and 8 questions | study/reviews.csv |
 | Results | 3.12 analysis and acceptance criteria | |
-| Test a file | upload made-up notes | |
+| Test a file | upload synthetic notes | |
 
-- test_data/art_dummy_data_100.csv: 100 made-up records in the same wording as the 40 record file.
+
+## Clinic data (approved computer only)
+clinic_data_tool turns patient, visit and summary tables into the app's format. See clinic_data_tool/HOW_TO_USE.txt.
+Then start the app with RUN_CLINIC.bat followed by the path to art_clinic_records.csv. It opens on this computer only.
+Never put clinic files in this repository or on the public app.
 
 ## BART
 Not trained. Open train_on_colab.ipynb in Google Colab (synthetic data only), or run train_bart.py on a GPU machine.
 Put the test predictions CSV in the predictions folder and the app shows them.
 
 ## Test files
-- test_data/art_test_dataset.csv: 40 made-up records in wording the rules were built for. The reader scored 100%.
+- test_data/ART_synthetic_clinical_dataset.csv: 400 synthetic patient snapshots in four care stages
+  (280 train, 60 validation, 60 test) with an answer key. Columns are described in test_data/ART_dataset_guide.md.
+  Its wording matches the reader's rules, so scores on it are a software check.
+- test_data/art_test_dataset.csv: 40 synthetic records in wording the rules were built for. The reader scored 100%.
   This is a software check and says nothing about real notes.
 - test_data/art_hard_notes.csv: 6 notes in clinic shorthand the rules were not built for. The reader misses
   several facts (TB screen and next appointment 3 of 6 correct).

@@ -1,4 +1,4 @@
-"""Make a MADE-UP test file with an answer key. Wording is deliberately more varied than the training generator.
+"""Make a synthetic test file with an answer key. Wording is deliberately more varied than the training generator.
 No real patient is used. Run: python make_test_data.py"""
 import csv, random
 from datetime import date, timedelta
@@ -40,4 +40,4 @@ for i in range(40):
 (ROOT / "test_data").mkdir(exist_ok=True)
 with open(ROOT / "test_data" / "art_test_dataset.csv", "w", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-print("40 made-up records written")
+print("40 synthetic records written")

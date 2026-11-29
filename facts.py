@@ -5,7 +5,7 @@ so a clinician still reads everything the script cannot resolve."""
 import re
 
 DATE = r"\d{4}-\d{2}-\d{2}"
-REGIMEN = r"\b((?:TDF|AZT|ABC|D4T)(?:/[A-Z0-9]{2,5}){1,3}|TLD|TLE)\b"
+REGIMEN = r"\b((?:TDF|AZT|ABC|D4T)(?:/(?:[A-Z0-9]{2,5}|r\b)){1,4}|TLD|TLE)\b"
 ALIASES = {"TLD": "TDF/3TC/DTG", "TLE": "TDF/3TC/EFV"}
 FIELDS = ["regimen", "regimen_changed_from", "viral_load", "viral_load_date", "suppression",
           "cd4", "adherence", "tb_screen", "allergy", "comorbidity", "next_appointment"]
@@ -27,7 +27,7 @@ def visits_oldest_first(text):
 
 
 def _reg(token):
-    return ALIASES.get(token.upper(), token.upper())
+    return ALIASES.get(token.upper(), re.sub(r"/R\b", "/r", token.upper()))
 
 
 def _last(pattern, text, flags=re.I):

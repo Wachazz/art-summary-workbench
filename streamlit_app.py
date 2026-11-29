@@ -54,9 +54,16 @@ def load_model(path):
 recs = records()
 by_id = {r["record_id"]: r for r in recs}
 test = [r for r in recs if r["split"] == "test"]
+CLINIC = bool(os.environ.get("ART_RECORDS"))  # set only on the approved computer
+KIND = "clinic" if CLINIC else "synthetic"
+if CLINIC and len(test) < 16:
+    st.error(f"The clinic file has {len(test)} test records and the app needs at least 16. "
+             "Check report.txt from the clinic data tool.")
+    st.stop()
 
 st.sidebar.title("ART Summary Workbench")
-st.sidebar.warning("Synthetic data only. Not for clinical use.")
+st.sidebar.warning("Clinic data. Keep it on the approved computer. Not for clinical use." if CLINIC
+                   else "Synthetic data only. Not for clinical use.")
 systems = dict(SYSTEMS)
 pred_files = sorted((ROOT / "predictions").glob("*.csv"))
 for f in pred_files:  # model outputs written by train_bart.py
@@ -112,16 +119,18 @@ with tabs[0]:
     st.subheader(f"Ranked list ({len(ratings)} of {sm.PANEL_TARGET} planned raters)")
     st.dataframe(table.drop(columns="key"), hide_index=True, width="stretch")
     st.caption("Kept when I-CVI is 0.78 or higher and the feature is in 5% or more of records. Safety critical "
-               "items are always kept. 'In records' is measured on synthetic notes.")
+               "items are always kept. 'In records' is measured on "
+               f"{KIND} notes.")
     if len(ratings):
         download(ratings, "feature_ratings.csv")
 
 # ---------------------------------------------------------------- objective 2
 with tabs[1]:
     st.header("Research question 2: summarising the record")
-    mode = st.radio("Source", ["Synthetic record", "Paste a synthetic note"], horizontal=True)
-    if mode == "Synthetic record":
-        rec = by_id[st.selectbox("Record", [r["record_id"] for r in test], help="The 50 test records")]
+    pick = f"{KIND.title()} record"
+    mode = st.radio("Source", [pick, "Paste a note" if CLINIC else "Paste a synthetic note"], horizontal=True)
+    if mode == pick:
+        rec = by_id[st.selectbox("Record", [r["record_id"] for r in test], help=f"The {len(test)} test records")]
         source = rec["source_text"]
     else:
         rec = None
@@ -150,8 +159,9 @@ with tabs[1]:
                 rows = audit(summary, source)
                 good = sum(r["result"] == "correct" for r in rows)
                 st.caption(f"Audit: {good} of {len(rows)} fields correct")
-                st.dataframe(pd.DataFrame(rows).assign(field=lambda d: d["field"].map(LABELS)),
-                             hide_index=True, width="stretch")
+                if rows:
+                    st.dataframe(pd.DataFrame(rows).assign(field=lambda d: d["field"].map(LABELS)),
+                                 hide_index=True, width="stretch")
     else:
         st.info("Pasted notes show extracted facts only. The rules can miss wording, so check the source.")
 
@@ -310,17 +320,24 @@ with tabs[4]:
 # ---------------------------------------------------------------- results
 with tabs[5]:
     st.header("Results")
-    st.warning("Scores below use synthetic records and rule-written references. They test the pipeline and "
-               "say nothing about clinical performance.")
-    if st.button("Run automatic metrics and factual audit on the 50 test records"):
+    scored = [r for r in test if r["reference_summary"]]
+    if CLINIC:
+        st.warning(f"{len(scored)} of {len(test)} test records have a clinician summary. Only these are scored here. "
+                   "Run evaluate_final.py to use every clinician summary.")
+    else:
+        st.warning("Scores below use synthetic records and rule-written references. They test the pipeline and "
+                   "say nothing about clinical performance.")
+    if st.button(f"Run automatic metrics and factual audit on the {len(scored)} test records", disabled=not scored):
         for name, fn in systems.items():
-            summaries = [fn(r) for r in test]
-            per, means = evaluate_system(test, summaries)
+            summaries = [fn(r) for r in scored]
+            per, means = evaluate_system(scored, summaries)
             st.subheader(name)
             st.dataframe(pd.DataFrame([{"Metric": k, "Mean": round(v[0], 3), "95% low": round(v[1], 3),
                                         "95% high": round(v[2], 3)} for k, v in means.items()]), hide_index=True)
-            st.dataframe(pd.DataFrame(field_table(per)).assign(field=lambda d: d["field"].map(LABELS)).round(3),
-                         hide_index=True)
+            fields = field_table(per)
+            if fields:
+                st.dataframe(pd.DataFrame(fields).assign(field=lambda d: d["field"].map(LABELS)).round(3),
+                             hide_index=True)
         st.caption("The template baseline writes from the coded fields, so its high accuracy holds by construction.")
     st.subheader("Clinician ratings")
     r = read("ratings.csv", ["rater", "record", "system"])
