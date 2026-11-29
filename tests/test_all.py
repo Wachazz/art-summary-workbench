@@ -22,6 +22,8 @@ assert (f["regimen"], f["regimen_changed_from"], f["cd4"], f["adherence"]) == (
     "TDF/3TC/DTG", "TDF/3TC/EFV", "600", "good"), f
 for text in ["No known drug allergies.", "Nil allergies.", "Allergies: none.", "NKDA."]:
     assert ex(text)["allergy"] == "none", text
+assert ex("Continues AZT/3TC/ATV/r.")["regimen"] == "AZT/3TC/ATV/r"
+assert ex("Switched from TDF/3TC/DTG to AZT/3TC/ATV/r.")["regimen"] == "AZT/3TC/ATV/r"
 assert ex("Viral load 12,000 copies/mL.")["viral_load"] == "12000"
 assert ex("Viral load <40.")["viral_load"] == "<40"
 assert ex("Viral load NOT suppressed.")["suppression"] == "not suppressed"
