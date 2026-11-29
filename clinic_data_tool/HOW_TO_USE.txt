@@ -1,0 +1,33 @@
+CLINIC DATA TOOL
+
+Use it only on the approved facility or encrypted computer, after the approvals are in place.
+Keep clinic files outside the project and GitHub folders. Never upload them to a website or chat.
+
+1. Copy this folder to a secure place on the approved computer.
+2. Make a folder called input and copy patients.csv, visits.csv and summaries.csv into it.
+3. Fill them in Excel and save as CSV.
+4. Open Command Prompt in this folder and type:
+      py build_clinic_dataset.py input output
+5. Read output\report.txt. Correct entries listed in output\rejected.csv from the original records, then run again.
+
+patients.csv, one row per patient
+   study_id            your study code, never a clinic or ID number
+   age_band            0-14, 15-24, 25-49 or 50+
+   sex                 F or M
+   art_start_date      YYYY-MM-DD or DD/MM/YYYY
+   care_stage          initiation, stable follow up, regimen switch or treatment failure
+   index_visit_date    the visit that ends the snapshot
+
+visits.csv, one row per patient per visit
+   Use the same study_id. Leave unknown values blank.
+   viral_load          a number, or "not detected"
+   note_text           copied as written, with identities removed ([PATIENT], [RELATIVE])
+
+summaries.csv, one row per clinician summary
+   Written by a clinician, 120 words or fewer. Leave the file with headings only until they exist.
+
+Results
+   art_clinic_records.csv   records in the app's format
+   gold_summaries.csv       every clinician summary
+   Splits (280, 60, 60) are assigned only when a care stage has enough eligible patients.
+   Extra patients are marked reserve. Run the final split once, after the data audit.
