@@ -62,8 +62,10 @@ if CLINIC and len(test) < 16:
     st.stop()
 
 st.sidebar.title("ART Summary Workbench")
-st.sidebar.warning("Clinic data. Keep it on the approved computer. Not for clinical use." if CLINIC
-                   else "Synthetic data only. Not for clinical use.")
+if CLINIC:
+    st.sidebar.warning("Clinic data. Keep it on the approved computer. Not for clinical use.")
+else:
+    st.sidebar.caption("Research prototype")
 systems = dict(SYSTEMS)
 pred_files = sorted((ROOT / "predictions").glob("*.csv"))
 for f in pred_files:  # model outputs written by train_bart.py
