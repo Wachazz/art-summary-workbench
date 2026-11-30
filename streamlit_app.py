@@ -327,6 +327,10 @@ with tabs[5]:
     else:
         st.warning("Scores below use synthetic records and rule-written references. They test the pipeline and "
                    "say nothing about clinical performance.")
+    figure = ROOT / "results" / "BART_training_results.png"
+    if figure.exists() and not CLINIC:  # figure comes from the synthetic data run
+        st.subheader("BART training results")
+        st.image(str(figure), width="stretch")
     if st.button(f"Run automatic metrics and factual audit on the {len(scored)} test records", disabled=not scored):
         for name, fn in systems.items():
             summaries = [fn(r) for r in scored]
