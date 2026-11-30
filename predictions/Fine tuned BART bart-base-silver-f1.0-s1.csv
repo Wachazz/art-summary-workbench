@@ -1,0 +1,51 @@
+record_id,summary
+ART-1019,Patient is on ABC/3TC/DTG. Viral load not detected. CD4 817. Adherence good. TB screen negative. Allergies penicillin allergy. Comorbidity type 2 diabetes. Next appointment 2021-12-30.
+ART-1023,Patient is on ABC/3TC/DTG. Viral load not detected. CD4 311. Adherence poor. TB screen negative. Allergies penicillin allergy. Comorbidity none. Next appointment 2023-07-08.
+ART-1024,Patient is on TDF/3TC/EFV. Viral load 380 copies/mL. CD4 443. Adherence good. TB screen negative. Allergies penicillin allergy. Comorbidity none. Next appointment 2024-02-04.
+ART-1025,Patient is on AZT/3TC/DTG. Viral load not detected. CD4 380. Adherence good. TB screen negative. Allergies cotrimoxazole rash. Comorbidity asthma. Regimen changed from TDF/3TC/DTG. Next appointment 2025-05-03.
+ART-1029,Patient is on AZT/3TC/DTG. Viral load 12000 copies/mL. CD4 293. Adherence good. TB screen positive. Allergies none. Comorbidity asthma. Regimen changed from TDF/3TC/EFV. Next appointment 2022-01-13.
+ART-1030,Patient is on TDF/3TC/DTG. Viral load 380 copies/mL. CD4 658. Adherence good. TB screen negative. Allergies none. Comorbidity none. Next appointment 2022-07-15.
+ART-1031,Patient is on TDF/3TC/EFV. Viral load 12000 copies/mL. CD4 234. Adherence good. TB screen negative. Allergies penicillin allergy. Comorbidity asthma. Regimen changed from ABC/3TC/DTG. Next appointment 2024-04-03.
+ART-1035,Patient is on ABC/3TC/DTG. Viral load not detected. CD4 500. Adherence good. TB screen negative. Allergies none. Comorbidity type 2 diabetes. Next appointment 2022-05-06.
+ART-1037,Patient is on ABC/3TC/DTG. Viral load 380 copies/mL. CD4 727. Adherence good. TB screen negative. Allergies none. Comorbidity none. Next appointment 2022-02-10.
+ART-1044,Patient is on TDF/3TC/DTG. Viral load 380 copies/mL. CD4 555. Adherence poor. TB screen negative. Allergies penicillin allergy. Comorbidity none. Next appointment 2024-12-23.
+ART-1046,Patient is on AZT/3TC/DTG. Viral load 40 copies/mL. CD4 258. Adherence good. TB screen positive. Allergies cotrimoxazole rash. Comorbidity none. Next appointment 2024-01-24.
+ART-1048,Patient is on ABC/3TC/DTG. Viral load 12000 copies/mL. CD4 285. Adherence good. TB screen negative. Allergies none. Comorbidity none. Next appointment 2023-09-21.
+ART-1060,Patient is on AZT/3TC/DTG. Viral load 380 copies/mL. CD4 806. Adherence good. TB screen negative. Allergies none. Comorbidity none. Next appointment 2022-04-13.
+ART-1063,Patient is on TDF/3TC/DTG. Viral load 12000 copies/mL. CD4 584. Adherence good. TB screen negative. Allergies penicillin allergy. Comorbidity type 2 diabetes. Regimen changed from TDF/3TC/EFV. Next appointment 2023-04-11.
+ART-1068,Patient is on ABC/3TC/DTG. Viral load 40 copies/mL. CD4 229. Adherence good. TB screen positive. Allergies none. Comorbidity hypertension. Next appointment 2025-08-31.
+ART-1073,Patient is on TDF/3TC/EFV. Viral load 12000 copies/mL. CD4 301. Adherence good. TB screen negative. Allergies none. Comorbidity none. Regimen changed from AZT/3TC/DTG. Next appointment 2021-09-28.
+ART-1077,Patient is on TDF/3TC/DTG. Viral load 380 copies/mL. CD4 317. Adherence good. TB screen negative. Allergies none. Comorbidity hypertension. Regimen changed from AZT/3TC/DTG. Next appointment 2021-03-05.
+ART-1109,Patient is on TDF/3TC/DTG. Viral load not detected. CD4 353. Adherence good. TB screen negative. Allergies none. Comorbidity asthma. Regimen changed from AZT/3TC/DTG. Next appointment 2022-11-13.
+ART-1113,Patient is on ABC/3TC/DTG. Viral load not detected. CD4 526. Adherence good. TB screen negative. Allergies none. Comorbidity none. Regimen changed from TDF/3TC/DTG. Next appointment 2022-11-18.
+ART-1114,Patient is on TDF/3TC/EFV. Viral load not detected. CD4 773. Adherence poor. TB screen positive. Allergies penicillin allergy. Comorbidity hypertension. Regimen changed from ABC/3TC/DTG. Next appointment 2020-11-21.
+ART-1123,Patient is on ABC/3TC/DTG. Viral load 40 copies/mL. CD4 345. Adherence good. TB screen negative. Allergies cotrimoxazole rash. Comorbidity asthma. Next appointment 2024-12-26.
+ART-1148,Patient is on ABC/3TC/DTG. Viral load 12000 copies/mL. CD4 323. Adherence poor. TB screen negative. Allergies cotrimoxazole rash. Comorbidity hypertension. Next appointment 2022-09-11.
+ART-1157,Patient is on TDF/3TC/DTG. Viral load not detected. CD4 390. Adherence good. TB screen negative. Allergies cotrimoxazole rash. Comorbidity none. Next appointment 2024-05-31.
+ART-1165,Patient is on ABC/3TC/DTG. Viral load not detected. CD4 245. Adherence good. TB screen positive. Allergies penicillin allergy. Comorbidity type 2 diabetes. Next appointment 2021-11-21.
+ART-1187,Patient is on AZT/3TC/DTG. Viral load not detected. CD4 487. Adherence good. TB screen negative. Allergies penicillin allergy. Comorbidity none. Regimen changed from ABC/3TC/DTG. Next appointment 2023-03-11.
+ART-1202,Patient is on AZT/3TC/DTG. Viral load not detected. CD4 412. Adherence poor. TB screen positive. Allergies none. Comorbidity none. Next appointment 2023-07-18.
+ART-1203,Patient is on ABC/3TC/DTG. Viral load not detected. CD4 476. Adherence good. TB screen negative. Allergies penicillin allergy. Comorbidity hypertension. Next appointment 2023-07-17.
+ART-1214,Patient is on AZT/3TC/DTG. Viral load 380 copies/mL. CD4 813. Adherence good. TB screen negative. Allergies none. Comorbidity hypertension. Next appointment 2021-05-20.
+ART-1217,Patient is on ABC/3TC/DTG. Viral load 380 copies/mL. CD4 352. Adherence poor. TB screen negative. Allergies none. Comorbidity type 2 diabetes. Next appointment 2023-10-31.
+ART-1222,Patient is on ABC/3TC/DTG. Viral load 12000 copies/mL. CD4 406. Adherence good. TB screen negative. Allergies cotrimoxazole rash. Comorbidity hypertension. Next appointment 2023-06-07.
+ART-1259,Patient is on TDF/3TC/DTG. Viral load 40 copies/mL. CD4 272. Adherence good. TB screen positive. Allergies cotrimoxazole rash. Comorbidity asthma. Next appointment 2025-04-18.
+ART-1274,Patient is on AZT/3TC/DTG. Viral load 380 copies/mL. CD4 379. Adherence poor. TB screen negative. Allergies cotrimoxazole rash. Comorbidity asthma. Regimen changed from ABC/3TC/DTG. Next appointment 2021-01-19.
+ART-1276,Patient is on TDF/3TC/DTG. Viral load 380 copies/mL. CD4 570. Adherence good. TB screen positive. Allergies penicillin allergy. Comorbidity asthma. Regimen changed from ABC/3TC/DTG. Next appointment 2023-04-13.
+ART-1282,Patient is on ABC/3TC/DTG. Viral load 380 copies/mL. CD4 761. Adherence good. TB screen positive. Allergies cotrimoxazole rash. Comorbidity none. Next appointment 2021-08-04.
+ART-1285,Patient is on TDF/3TC/EFV. Viral load 150 copies/mL. CD4 423. Adherence good. TB screen negative. Allergies none. Comorbidity hypertension. Next appointment 2024-10-04.
+ART-1289,Patient is on AZT/3TC/DTG. Viral load 150 copies/mL. CD4 424. Adherence good. TB screen positive. Allergies none. Comorbidity type 2 diabetes. Next appointment 2024-06-13.
+ART-1292,Patient is on AZT/3TC/DTG. Viral load not detected. CD4 471. Adherence good. TB screen negative. Allergies cotrimoxazole rash. Comorbidity hypertension. Next appointment 2025-01-19.
+ART-1295,Patient is on TDF/3TC/EFV. Viral load 40 copies/mL. CD4 202. Adherence good. TB screen positive. Allergies none. Comorbidity asthma. Next appointment 2025-04-15.
+ART-1298,Patient is on ABC/3TC/DTG. Viral load 380 copies/mL. CD4 376. Adherence good. TB screen positive. Allergies penicillin allergy. Comorbidity type 2 diabetes. Next appointment 2022-09-26.
+ART-1299,Patient is on TDF/3TC/DTG. Viral load not detected. CD4 529. Adherence good. TB screen negative. Allergies penicillin allergy. Comorbidity hypertension. Next appointment 2022-10-15.
+ART-1321,Patient is on ABC/3TC/DTG. Viral load 12000 copies/mL. CD4 660. Adherence good. TB screen positive. Allergies cotrimoxazole rash. Comorbidity none. Regimen changed from AZT/3TC/DTG. Next appointment 2022-01-02.
+ART-1322,Patient is on TDF/3TC/EFV. Viral load not detected. CD4 265. Adherence good. TB screen negative. Allergies none. Comorbidity none. Next appointment 2021-05-16.
+ART-1333,Patient is on TDF/3TC/EFV. Viral load not detected. CD4 569. Adherence good. TB screen negative. Allergies none. Comorbidity asthma. Next appointment 2022-12-17.
+ART-1420,Patient is on TDF/3TC/EFV. Viral load not detected. CD4 513. Adherence good. TB screen positive. Allergies none. Comorbidity type 2 diabetes. Next appointment 2020-12-25.
+ART-1423,Patient is on TDF/3TC/EFV. Viral load 380 copies/mL. CD4 404. Adherence good. TB screen negative. Allergies none. Comorbidity none. Regimen changed from ABC/3TC/DTG. Next appointment 2022-03-06.
+ART-1439,Patient is on AZT/3TC/DTG. Viral load not detected. CD4 525. Adherence good. TB screen negative. Allergies none. Comorbidity none. Next appointment 2024-05-28.
+ART-1465,Patient is on AZT/3TC/DTG. Viral load not detected. CD4 718. Adherence poor. TB screen negative. Allergies cotrimoxazole rash. Comorbidity none. Regimen changed from TDF/3TC/EFV. Next appointment 2021-04-20.
+ART-1480,Patient is on TDF/3TC/EFV. Viral load 12000 copies/mL. CD4 265. Adherence good. TB screen negative. Allergies penicillin allergy. Comorbidity type 2 diabetes. Next appointment 2022-12-15.
+ART-1485,Patient is on TDF/3TC/EFV. Viral load 12000 copies/mL. CD4 457. Adherence poor. TB screen negative. Allergies penicillin allergy. Comorbidity type 2 diabetes. Regimen changed from ABC/3TC/DTG. Next appointment 2023-07-06.
+ART-1488,Patient is on ABC/3TC/DTG. Viral load 12000 copies/mL. CD4 389. Adherence good. TB screen negative. Allergies none. Comorbidity none. Regimen changed from TDF/3TC/EFV. Next appointment 2024-04-16.
