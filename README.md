@@ -1,6 +1,6 @@
 # ART Summary Workbench, version 2
 
-Research prototype for a master's dissertation. The files in this repository are synthetic. BART was also trained and tested on 500 approved clinic records, and only the scores from that run are published (see BART below). Not for clinical use.
+Research prototype for a master's dissertation. BART was fine tuned and tested on 500 real, approved ART clinic records from Chitungwiza City Health. Only the scores are published here (see BART below). The patient records stay on the approved study computers, so the files in this repository are synthetic. Not for clinical use.
 
 ## Run
     pip install -r requirements.txt
@@ -25,14 +25,14 @@ Then start the app with RUN_CLINIC.bat followed by the path to art_clinic_record
 Never put clinic files in this repository or on the public app.
 
 ## BART
-BART-base has been fine-tuned and tested. The predictions folder holds the synthetic-data test run, and the app shows it.
-A second run used 500 approved clinic records (350 train, 75 validation, 75 test, split by patient). Only the summary
-scores are published here, in results/clinic_run_scores.csv. The records and the model outputs for them stay on the
-study computers and are never added to this repository.
-Mean over seeds 1 to 3 on the 75 test patients, scored against the reference summaries supplied with the clinic records: BART ROUGE-1 0.403,
-ROUGE-2 0.194, ROUGE-L 0.398. The template baseline scored 0.403, 0.194 and 0.398. BART reproduced the template
-wording exactly for 222 of 225 test summaries, so the result shows BART learned the template and does not show that it
-beats it.
+BART-base was fine tuned and tested on 500 real, approved clinic records (350 train, 75 validation, 75 test, split by
+patient, three seeds). Only the summary scores are published, in results/clinic_run_scores.csv. The records and the
+model outputs for them stay on the study computers and are never added to this repository.
+Mean over seeds 1 to 3 on the 75 test patients, scored against the reference summaries supplied with the clinic records:
+BART ROUGE-1 0.403, ROUGE-2 0.194, ROUGE-L 0.398. The template baseline scored 0.403, 0.194 and 0.398. BART reproduced
+the template wording exactly for 222 of 225 test summaries, so it learned the template and did not beat it.
+Before the real records were released, the training code was tested on synthetic data. That run is in the predictions
+folder and the app shows it as an earlier software check.
 To repeat the run, open train_on_colab.ipynb or run train_bart.py on a GPU machine. Real records must be run on an
 approved computer.
 

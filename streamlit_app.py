@@ -327,22 +327,23 @@ with tabs[5]:
         st.warning(f"{len(scored)} of {len(test)} test records have a clinician summary. Only these are scored here. "
                    "Run evaluate_final.py to use every clinician summary.")
     else:
-        st.warning("The figure and the buttons on this public page use synthetic records and rule-written references. "
-                   "They test the pipeline. The table headed 'BART on the approved clinic records' comes from a "
-                   "separate run on 500 real clinic records, shown as scores only. Neither says BART is ready for "
-                   "clinical use.")
-    figure = ROOT / "results" / "BART_training_results.png"
-    if figure.exists() and not CLINIC:  # figure comes from the synthetic data run
-        st.subheader("BART training results")
-        st.image(str(figure), width="stretch")
+        st.success("BART was fine tuned and tested on 500 real, approved ART clinic records (Chitungwiza City Health). "
+                   "Only the scores are shown here. The patient records and the model outputs for them stay on the "
+                   "approved study computers. This is research, not clinical use.")
     clinic_scores = ROOT / "results" / "clinic_run_scores.csv"
     if clinic_scores.exists() and not CLINIC:
-        st.subheader("BART on the approved clinic records (scores only)")
-        st.caption("500 records, split by patient. 75 held-out test patients, scored against the reference "
-                   "summaries supplied with the clinic records. The records themselves are not stored in this app.")
+        st.subheader("BART on the real clinic records")
+        st.caption("500 records split by patient: 350 train, 75 validation, 75 held-out test. Three training seeds. "
+                   "Scored on the 75 test patients against the reference summaries supplied with the clinic records.")
         st.dataframe(pd.read_csv(clinic_scores), hide_index=True)
         st.caption("BART matched the template wording for 222 of 225 test summaries over three seeds, so it learned "
-                   "the template. It did not outscore it.")
+                   "the template. It did not outscore it. The next step is clinician review of the summaries.")
+    figure = ROOT / "results" / "BART_training_results.png"
+    if figure.exists() and not CLINIC:
+        st.subheader("Earlier software check on synthetic data")
+        st.caption("Before the real records were released, the training code was tested on synthetic records. "
+                   "The buttons below also run on those synthetic records, because real records are never put on this public page.")
+        st.image(str(figure), width="stretch")
     if st.button(f"Run automatic metrics and factual audit on the {len(scored)} test records", disabled=not scored):
         for name, fn in systems.items():
             summaries = [fn(r) for r in scored]
