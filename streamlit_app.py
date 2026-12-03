@@ -333,6 +333,14 @@ with tabs[5]:
     if figure.exists() and not CLINIC:  # figure comes from the synthetic data run
         st.subheader("BART training results")
         st.image(str(figure), width="stretch")
+    clinic_scores = ROOT / "results" / "clinic_run_scores.csv"
+    if clinic_scores.exists() and not CLINIC:
+        st.subheader("BART on the approved clinic records (scores only)")
+        st.caption("500 records, split by patient. 75 held-out test patients, scored against the clinic reference "
+                   "summaries. The records themselves are not stored in this app.")
+        st.dataframe(pd.read_csv(clinic_scores), hide_index=True)
+        st.caption("BART matched the template wording for 222 of 225 test summaries over three seeds, so it learned "
+                   "the template. It did not outscore it.")
     if st.button(f"Run automatic metrics and factual audit on the {len(scored)} test records", disabled=not scored):
         for name, fn in systems.items():
             summaries = [fn(r) for r in scored]

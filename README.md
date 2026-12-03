@@ -25,8 +25,16 @@ Then start the app with RUN_CLINIC.bat followed by the path to art_clinic_record
 Never put clinic files in this repository or on the public app.
 
 ## BART
-Not trained. Open train_on_colab.ipynb in Google Colab (synthetic data only), or run train_bart.py on a GPU machine.
-Put the test predictions CSV in the predictions folder and the app shows them.
+BART-base has been fine-tuned and tested. The predictions folder holds the synthetic-data test run, and the app shows it.
+A second run used 500 approved clinic records (350 train, 75 validation, 75 test, split by patient). Only the summary
+scores are published here, in results/clinic_run_scores.csv. The records and the model outputs for them stay on the
+study computers and are never added to this repository.
+Mean over seeds 1 to 3 on the 75 test patients, scored against the clinic reference summaries: BART ROUGE-1 0.403,
+ROUGE-2 0.194, ROUGE-L 0.398. The template baseline scored 0.403, 0.194 and 0.398. BART reproduced the template
+wording exactly for 222 of 225 test summaries, so the result shows BART learned the template and does not show that it
+beats it.
+To repeat the run, open train_on_colab.ipynb or run train_bart.py on a GPU machine. Real records must be run on an
+approved computer.
 
 ## Test files
 - test_data/ART_synthetic_clinical_dataset.csv: 400 synthetic patient snapshots in four care stages
@@ -39,7 +47,7 @@ Put the test predictions CSV in the predictions folder and the app shows them.
 
 ## Still to do
 - De-identification pipeline (3.7)
-- Fine-tuned BART, BioBART and zero-shot results
+- BioBART and zero-shot results, and BART trained on clinician-written gold summaries
 - Clinician-resolved abbreviation list (3.9.2)
 - Record sets matched on care stage and length (3.12.4)
 - WHO stage and viral load history in the coded block. Longformer check (3.9.3)
