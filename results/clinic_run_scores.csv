@@ -1,0 +1,5 @@
+system,seed,n_test,rouge1,rouge2,rougeL,exact_template_matches
+Fine tuned BART (bart-base),1,75,0.404,0.194,0.399,72
+Fine tuned BART (bart-base),2,75,0.403,0.194,0.398,75
+Fine tuned BART (bart-base),3,75,0.403,0.194,0.398,75
+Template baseline,,75,0.403,0.194,0.398,
