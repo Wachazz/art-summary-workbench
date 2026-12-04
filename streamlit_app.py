@@ -337,7 +337,7 @@ with tabs[5]:
                    "Scored on the 75 test patients against the reference summaries supplied with the clinic records.")
         st.dataframe(pd.read_csv(clinic_scores), hide_index=True)
         st.caption("BART matched the template wording for 222 of 225 test summaries over three seeds. "
-                   "BART was trained on the clinician-written summaries and did not outscore the template.")
+                   "BART was trained on template (silver) targets, scored against clinician-written summaries, and did not outscore the template.")
     figure = ROOT / "results" / "BART_training_results.png"
     if figure.exists() and not CLINIC:
         st.subheader("BART and template scores, real clinic records")
