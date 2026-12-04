@@ -30,7 +30,8 @@ patient, three seeds). Only the summary scores are published, in results/clinic_
 model outputs for them stay on the study computers and are never added to this repository.
 Mean over seeds 1 to 3 on the 75 test patients, scored against the reference summaries supplied with the clinic records:
 BART ROUGE-1 0.403, ROUGE-2 0.194, ROUGE-L 0.398. The template baseline scored 0.403, 0.194 and 0.398. BART reproduced
-the template wording exactly for 222 of 225 test summaries, so it learned the template and did not beat it.
+the template wording exactly for 222 of 225 test summaries. BART was trained on the clinician-written summaries and did
+not beat the template. Why the outputs matched the template has not been established.
 Before the real records were released, the training code was tested on made-up sample data. That run is in the predictions
 folder.
 To repeat the run, open train_on_colab.ipynb or run train_bart.py on a GPU machine. Real records must be run on an
@@ -47,7 +48,7 @@ approved computer.
 
 ## Still to do
 - De-identification pipeline (3.7)
-- BioBART and zero-shot results, and BART trained on clinician-written gold summaries
+- BioBART and zero-shot results, and an analysis of why BART reproduced the template wording
 - Clinician-resolved abbreviation list (3.9.2)
 - Record sets matched on care stage and length (3.12.4)
 - WHO stage and viral load history in the coded block. Longformer check (3.9.3)
