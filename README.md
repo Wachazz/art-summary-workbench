@@ -48,7 +48,7 @@ approved computer.
 
 ## Still to do
 - De-identification pipeline (3.7)
-- BioBART and zero-shot results, and an analysis of why BART reproduced the template wording
+- BART trained on clinician-written gold summaries (silver against silver plus gold), BioBART and zero-shot results
 - Clinician-resolved abbreviation list (3.9.2)
 - Record sets matched on care stage and length (3.12.4)
 - WHO stage and viral load history in the coded block. Longformer check (3.9.3)
