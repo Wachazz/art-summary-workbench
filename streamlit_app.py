@@ -366,10 +366,12 @@ with tabs[5]:
         st.markdown("**Review time and key-fact score**")
         st.dataframe(pd.read_csv(ROOT / "results" / "clinician_review_time.csv"), hide_index=True)
         st.markdown("**Acceptance decision**")
-        st.dataframe(pd.read_csv(ROOT / "results" / "acceptance_decision.csv"), hide_index=True, width="stretch")
+        st.table(pd.read_csv(ROOT / "results" / "acceptance_decision.csv").set_index("Criterion"))
         st.caption("Only criterion D is met. The time saving comes from having a summary. The model did not beat "
                    "the template. Each patient was rated by one clinician.")
-    st.subheader("Clinician ratings")
+    show_forms = not (pub.exists() and not CLINIC)
+    if show_forms:
+        st.subheader("Clinician ratings")
     r = read("ratings.csv", ["rater", "record", "system"])
     if len(r):
         st.dataframe(r.groupby("system")[["completeness", "correctness", "conciseness", "harm"]]
@@ -377,9 +379,10 @@ with tabs[5]:
         st.write("Weighted kappa:", {c: sm.weighted_kappa(r, c) or "Pending"
                                      for c in ("completeness", "correctness", "conciseness", "harm")})
         download(r, "ratings.csv")
-    else:
+    elif show_forms:
         st.write("Pending. No ratings yet.")
-    st.subheader("Review time and comprehension")
+    if show_forms:
+        st.subheader("Review time and comprehension")
     v = read("reviews.csv", ["review_id", "clinician", "record", "condition", "period", "seconds", "score"])
     res = {"note": "", "time": None, "comprehension": None}
     if len(v):
@@ -395,9 +398,10 @@ with tabs[5]:
         if res["comprehension"]:
             st.write("Comprehension, assisted minus manual:", res["comprehension"])
         download(v, "reviews.csv")
-    else:
+    elif show_forms:
         st.write("Pending. No reviews yet.")
-    st.subheader("Acceptance criteria")
+    if show_forms:
+        st.subheader("Acceptance criteria")
     c = d = None
     model_name = next((n for n in systems if "bart" in n.lower()), None)
     mr = r[r["system"] == model_name] if len(r) else r
@@ -408,8 +412,9 @@ with tabs[5]:
         d = (res["time"]["high"], res["time"]["p"], res["comprehension"]["low"])
     if not (pub.exists() and not CLINIC):
         st.dataframe(sm.acceptance(c=c, d=d), hide_index=True, width="stretch")
-    st.caption("A and B are decided from the final test-set evaluation with gold summaries and the trained model "
-               "(run evaluate_final.py). Nothing is marked as met without that evidence.")
+    if show_forms:
+        st.caption("A and B are decided from the final test-set evaluation with gold summaries and the trained model "
+                   "(run evaluate_final.py). Nothing is marked as met without that evidence.")
 
 # ---------------------------------------------------------------- test a file
 with tabs[6]:
