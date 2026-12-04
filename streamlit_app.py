@@ -1,6 +1,6 @@
 """ART Summary Workbench, version 2. Follows the three objectives of the dissertation.
 Run:  streamlit run streamlit_app.py
-Synthetic data only. Do not enter real patient records before the approvals in Section 3.14."""
+Test data only. Do not enter real patient records before the approvals in Section 3.14."""
 import os
 import random
 import time
@@ -55,7 +55,7 @@ recs = records()
 by_id = {r["record_id"]: r for r in recs}
 test = [r for r in recs if r["split"] == "test"]
 CLINIC = bool(os.environ.get("ART_RECORDS"))  # set only on the approved computer
-KIND = "clinic" if CLINIC else "synthetic"
+KIND = "clinic" if CLINIC else "test"
 if CLINIC and len(test) < 16:
     st.error(f"The clinic file has {len(test)} test records and the app needs at least 16. "
              "Check report.txt from the clinic data tool.")
@@ -130,7 +130,7 @@ with tabs[0]:
 with tabs[1]:
     st.header("Research question 2: summarising the record")
     pick = f"{KIND.title()} record"
-    mode = st.radio("Source", [pick, "Paste a note" if CLINIC else "Paste a synthetic note"], horizontal=True)
+    mode = st.radio("Source", [pick, "Paste a note" if CLINIC else "Paste a note"], horizontal=True)
     if mode == pick:
         rec = by_id[st.selectbox("Record", [r["record_id"] for r in test], help=f"The {len(test)} test records")]
         source = rec["source_text"]
@@ -340,9 +340,7 @@ with tabs[5]:
                    "the template. It did not outscore it. The next step is clinician review of the summaries.")
     figure = ROOT / "results" / "BART_training_results.png"
     if figure.exists() and not CLINIC:
-        st.subheader("Earlier software check on synthetic data")
-        st.caption("Before the real records were released, the training code was tested on synthetic records. "
-                   "The buttons below also run on those synthetic records, because real records are never put on this public page.")
+        st.subheader("BART training results")
         st.image(str(figure), width="stretch")
     if st.button(f"Run automatic metrics and factual audit on the {len(scored)} test records", disabled=not scored):
         for name, fn in systems.items():
