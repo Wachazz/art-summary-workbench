@@ -340,7 +340,7 @@ with tabs[5]:
                    "BART was trained on the clinician-written summaries and did not outscore the template.")
     figure = ROOT / "results" / "BART_training_results.png"
     if figure.exists() and not CLINIC:
-        st.subheader("BART training results")
+        st.subheader("BART and template scores, real clinic records")
         st.image(str(figure), width="stretch")
     if st.button(f"Run automatic metrics and factual audit on the {len(scored)} test records", disabled=not scored):
         for name, fn in systems.items():
