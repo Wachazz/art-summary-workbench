@@ -1,4 +1,4 @@
-# ART synthetic clinical dataset
+# ART sample clinical dataset
 
 400 computer generated patient snapshots for building and testing the ART Summary Workbench. No record describes a real person, so results from this file cannot be reported as findings about real patients. Clinical values are plausible but have not been reviewed by a clinician.
 

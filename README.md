@@ -1,6 +1,6 @@
 # ART Summary Workbench, version 2
 
-Research prototype for a master's dissertation. BART was fine tuned and tested on 500 real, approved ART clinic records from Chitungwiza City Health. Only the scores are published here (see BART below). The patient records stay on the approved study computers, so the files in this repository are synthetic. Not for clinical use.
+Research prototype for a master's dissertation. BART was fine tuned and tested on 500 real, approved ART clinic records from Chitungwiza City Health. Only the scores are published here (see BART below). The patient records stay on the approved study computers, so the sample files in this repository are made up. Not for clinical use.
 
 ## Run
     pip install -r requirements.txt
@@ -16,7 +16,7 @@ Research prototype for a master's dissertation. BART was fine tuned and tested o
 | 3a. Clinician ratings | 3.12.3 blind ratings and harm | study/ratings.csv |
 | 3b. Review time | 3.12.4 crossover and 8 questions | study/reviews.csv |
 | Results | 3.12 analysis and acceptance criteria | |
-| Test a file | upload synthetic notes | |
+| Test a file | upload sample notes | |
 
 
 ## Clinic data (approved computer only)
@@ -31,16 +31,16 @@ model outputs for them stay on the study computers and are never added to this r
 Mean over seeds 1 to 3 on the 75 test patients, scored against the reference summaries supplied with the clinic records:
 BART ROUGE-1 0.403, ROUGE-2 0.194, ROUGE-L 0.398. The template baseline scored 0.403, 0.194 and 0.398. BART reproduced
 the template wording exactly for 222 of 225 test summaries, so it learned the template and did not beat it.
-Before the real records were released, the training code was tested on synthetic data. That run is in the predictions
-folder and the app shows it as an earlier software check.
+Before the real records were released, the training code was tested on made-up sample data. That run is in the predictions
+folder.
 To repeat the run, open train_on_colab.ipynb or run train_bart.py on a GPU machine. Real records must be run on an
 approved computer.
 
 ## Test files
-- test_data/ART_synthetic_clinical_dataset.csv: 400 synthetic patient snapshots in four care stages
+- test_data/ART_synthetic_clinical_dataset.csv: 400 made-up patient snapshots in four care stages
   (280 train, 60 validation, 60 test) with an answer key. Columns are described in test_data/ART_dataset_guide.md.
   Its wording matches the reader's rules, so scores on it are a software check.
-- test_data/art_test_dataset.csv: 40 synthetic records in wording the rules were built for. The reader scored 100%.
+- test_data/art_test_dataset.csv: 40 made-up records in wording the rules were built for. The reader scored 100%.
   This is a software check and says nothing about real notes.
 - test_data/art_hard_notes.csv: 6 notes in clinic shorthand the rules were not built for. The reader misses
   several facts (TB screen and next appointment 3 of 6 correct).
