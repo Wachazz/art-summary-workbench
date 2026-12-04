@@ -1,0 +1,10 @@
+feature,n_clinicians,mean_relevance,rated_3_or_4,I_CVI
+Immunological and clinical status,8,3.5,8,1.0
+Treatment history,8,3.88,8,1.0
+Virological status,8,3.5,7,0.88
+Co-infection and comorbidity,8,3.62,7,0.88
+Adherence and retention,8,2.88,6,0.75
+Pending actions,8,2.88,6,0.75
+Mental health and substance use,8,2.5,4,0.5
+Pregnancy and prevention of mother-to-child transmission,8,2.12,2,0.25
+Social circumstances and stigma,8,1.75,1,0.12

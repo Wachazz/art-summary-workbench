@@ -1,0 +1,3 @@
+condition,reviews,mean_seconds,mean_key_fact_score_of_8
+With summary,38,83.5,7.03
+Without summary,37,161.8,6.14

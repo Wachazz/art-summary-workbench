@@ -1,0 +1,3 @@
+system,summaries_rated,correctness_mean,correctness_sd,completeness_mean,completeness_sd,serious_harm_flags
+BART,60,3.82,0.91,3.75,0.82,5
+Template,60,4.0,0.84,3.32,0.77,8

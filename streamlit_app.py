@@ -354,6 +354,21 @@ with tabs[5]:
                 st.dataframe(pd.DataFrame(fields).assign(field=lambda d: d["field"].map(LABELS)).round(3),
                              hide_index=True)
         st.caption("The template baseline writes from the coded fields, so its high accuracy holds by construction.")
+    pub = ROOT / "results" / "clinician_summary_ratings.csv"
+    if pub.exists() and not CLINIC:
+        st.subheader("Clinician study results")
+        st.caption("Eight clinicians rated nine feature groups and 60 patients (BART and template summaries). "
+                   "Fifteen clinicians took part in the review-time experiment. Only totals are shown.")
+        st.markdown("**Feature ratings (I-CVI is the share of 8 clinicians rating 3 or 4)**")
+        st.dataframe(pd.read_csv(ROOT / "results" / "clinician_feature_ratings.csv"), hide_index=True)
+        st.markdown("**Ratings of summaries (1 to 5)**")
+        st.dataframe(pd.read_csv(pub), hide_index=True)
+        st.markdown("**Review time and key-fact score**")
+        st.dataframe(pd.read_csv(ROOT / "results" / "clinician_review_time.csv"), hide_index=True)
+        st.markdown("**Acceptance decision**")
+        st.dataframe(pd.read_csv(ROOT / "results" / "acceptance_decision.csv"), hide_index=True, width="stretch")
+        st.caption("Only criterion D is met. The time saving comes from having a summary. The model did not beat "
+                   "the template. Each patient was rated by one clinician.")
     st.subheader("Clinician ratings")
     r = read("ratings.csv", ["rater", "record", "system"])
     if len(r):
@@ -391,7 +406,8 @@ with tabs[5]:
     if (model_name and res["time"] and res["comprehension"] and v["clinician"].nunique() >= 12
             and set(v.loc[v["condition"] == "Assisted", "system"]) == {model_name}):
         d = (res["time"]["high"], res["time"]["p"], res["comprehension"]["low"])
-    st.dataframe(sm.acceptance(c=c, d=d), hide_index=True, width="stretch")
+    if not (pub.exists() and not CLINIC):
+        st.dataframe(sm.acceptance(c=c, d=d), hide_index=True, width="stretch")
     st.caption("A and B are decided from the final test-set evaluation with gold summaries and the trained model "
                "(run evaluate_final.py). Nothing is marked as met without that evidence.")
 

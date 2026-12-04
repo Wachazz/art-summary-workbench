@@ -1,0 +1,5 @@
+Criterion,Threshold,Result,Met
+A. Beats best baseline,95% interval of ROUGE-L and BERTScore differences above zero,BART equal to the template on ROUGE. BERTScore not yet computed,No
+B. Safe on key fields,"Regimen and viral load accuracy 95% or higher, no serious harm",5 of 60 BART summaries flagged for serious harm. Audit on real records not yet run,No
+C. Clinicians rate it usable,"Correctness 4.0 or higher, completeness 3.5 or higher","Correctness 3.82, completeness 3.75",No
+"D. Saves time, keeps facts","Faster at 5% level, comprehension lower limit above -1",Review 0.51 times as long (95% CI 0.47 to 0.56). Comprehension +0.89 (95% CI 0.47 to 1.31),Yes
